@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Jean Ferez KACOU, étudiant en Licence 2 Informatique option Génie Logiciel à l'UIYA. Développeur web, passionné de nouvelles technologies et d'intelligence artificielle.">
+  <meta name="theme-color" content="#06070d">
+  <title>Jean Ferez KACOU — Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080f'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='30' font-weight='bold' fill='%23ff5a3c' text-anchor='middle'%3EJF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .loader { display: none !important; }
+      .hero-copy > *, .hero-visual, .reveal { opacity: 1 !important; transform: none !important; }
+      .cursor-dot, .cursor-ring, #stars { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <!-- Préchargement -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">JF<span>.</span></div>
+    <div class="loader-bar"><span></span></div>
+    <p class="loader-text">Chargement de l'expérience…</p>
+  </div>
+
+  <!-- Curseur personnalisé -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Barre de progression -->
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Fond animé -->
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="header">
+    <div class="container nav-inner">
+      <a href="#accueil" class="logo" aria-label="Retour à l'accueil">
+        <span class="logo-mark">JF</span><span class="logo-dot">.</span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+          <li><a href="#apropos" class="nav-link">À propos</a></li>
+          <li><a href="#projets" class="nav-link">Projets</a></li>
+          <li><a href="#competences" class="nav-link">Compétences</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contact" class="btn btn-small btn-primary nav-cta magnetic">Me contacter</a>
+
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="accueil">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span> Disponible pour de nouveaux projets</p>
+
+          <h1 class="hero-title">
+            <span class="line line-1">Jean Ferez</span>
+            <span class="line line-2 gradient-text">KACOU</span>
+          </h1>
+
+          <div class="typed-wrap" aria-label="Étudiant en Génie Logiciel, développeur web full stack, passionné d'IA et de nouvelles technologies.">
+            <span class="typed-bracket">&lt;</span>
+            <span id="typed"></span><span class="caret" aria-hidden="true"></span>
+            <span class="typed-bracket">/&gt;</span>
+          </div>
+
+          <p class="hero-text">
+            Étudiant en <strong>Licence 2 Informatique option Génie Logiciel</strong> à l'UIYA.
+            Je conçois des interfaces web soignées et j'explore chaque jour un peu plus
+            les mystères du code, des données et de l'intelligence artificielle.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projets" class="btn btn-primary magnetic">
+              Voir mes projets
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost magnetic">Me contacter</a>
+          </div>
+
+          <div class="hero-stats" id="heroStats">
+            <div class="stat">
+              <strong data-count="5" data-suffix="">0</strong>
+              <span>Projets réalisés</span>
+            </div>
+            <div class="stat">
+              <strong data-count="10" data-suffix="+">0</strong>
+              <span>Technologies explorées</span>
+            </div>
+            <div class="stat">
+              <strong data-count="100" data-suffix="%">0</strong>
+              <span>Passion &amp; curiosité</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="heroVisual">
+          <div class="avatar-glow" aria-hidden="true"></div>
+          <div class="orbit orbit-1" aria-hidden="true"></div>
+          <div class="orbit orbit-2" aria-hidden="true"></div>
+
+          <div class="avatar-frame">
+            <img src="Moi.png" alt="Portrait de KACOU Jean Ferez" class="avatar-img" id="avatar" width="420" height="420">
+          </div>
+
+          <span class="float-badge badge-1 float">&lt;HTML/&gt;</span>
+          <span class="float-badge badge-2 float">CSS</span>
+          <span class="float-badge badge-3 float">JS</span>
+          <span class="float-badge badge-4 float">PHP</span>
+          <span class="float-badge badge-5 float">Python</span>
+          <span class="float-badge badge-6 float">C</span>
+          <span class="float-badge badge-7 float">Java</span>
+
+          <div class="sharingan" title="Petit clin d'œil à Itachi" aria-hidden="true">
+            <img src="1733598458762.jpg" alt="">
+          </div>
+
+          <div class="code-chip" aria-hidden="true">
+            <span class="chip-dots"><i></i><i></i><i></i></span>
+            <code>const passion = "code";</code>
+          </div>
+        </div>
+      </div>
+
+      <a href="#apropos" class="scroll-hint" aria-label="Faire défiler vers la section À propos">
+        <span class="mouse"><span class="wheel"></span></span>
+        Défiler
+      </a>
+    </section>
+
+    <!-- BANDEAU DÉFILANT -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>HTML5</span><i>✦</i><span>CSS3</span><i>✦</i><span>JavaScript</span><i>✦</i>
+          <span>PHP</span><i>✦</i><span>Python</span><i>✦</i><span>C</span><i>✦</i>
+          <span>MySQL</span><i>✦</i><span>Outils de modélisation (Merise, UML)</span><i>✦</i><span>Réseaux</span><i>✦</i>
+          <span>UI / UX</span><i>✦</i><span>Réflexion algorithmique</span><i>✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>HTML5</span><i>✦</i><span>CSS3</span><i>✦</i><span>JavaScript</span><i>✦</i>
+          <span>PHP</span><i>✦</i><span>Python</span><i>✦</i><span>C</span><i>✦</i>
+          <span>MySQL</span><i>✦</i><span>Outils de modélisation (Merise, UML)</span><i>✦</i><span>Réseaux</span><i>✦</i>
+          <span>UI / UX</span><i>✦</i><span>Réflexion algorithmique</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- À PROPOS -->
+    <section class="section" id="apropos">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 — À propos</p>
+          <h2 class="section-title">Un esprit <span class="gradient-text">curieux</span>,<br>un code qui a du sens.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-photo">
+              <img src="Moi.png" alt="KACOU Jean Ferez" loading="lazy">
+              <div class="photo-sticker" aria-hidden="true">
+                <img src="1733598458762.jpg" alt="">
+              </div>
+            </div>
+            <div class="about-card glass">
+              <span class="about-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5"/></svg>
+              </span>
+              <div>
+                <strong>Informaticien en formation en IGL</strong>
+                <span>Université Internationale de Yamoussoukro (UIYA)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <p class="reveal">
+              Je m'appelle <strong>KACOU Jean Ferez Jérôme Kacou</strong>, étudiant en Licence 2
+              d'Informatique option Génie Logiciel (IGL) à l'Université Internationale de Yamoussoukro (UIYA). Je suis animé par une curiosité
+              insatiable pour le numérique et par l'envie de créer des choses utiles qui permettront de résoudre des problèmes.
+            </p>
+            <p class="reveal" style="--delay:.08s">
+              Mon parcours au Lycée Moderne BAD m'a appris la rigueur, la constance et le goût
+              du travail bien fait : BEPC, puis un Baccalauréat série D obtenu. Maintenant, je poursuis mon chemin dans le monde de l'informatique, un domaine où l'on apprend sans cesse et où une idée peut devenir un outil concret.
+              Bien qu'étant en formation de développeur web, je m'intéresse à l'intelligence artificielle et aux nouvelles technologies, à la sécurité informatique et à la cybersécurité, aux réseaux informatiques, ainsi qu'à l'algorithmique et aux bases de données.
+            
+            </p>
+            <p class="reveal" style="--delay:.16s">
+              Aujourd'hui, je construis des interfaces web, je manipule des bases de données et
+              j'explore les réseaux. À l'ère de l'intelligence artificielle, je veux faire de
+              l'informatique mon métier : un domaine où l'on apprend sans cesse et où une idée
+              peut devenir un outil concret.
+            </p>
+
+            <ul class="traits reveal" style="--delay:.22s">
+              <li><span>01</span> Rigoureux &amp; fiable</li>
+              <li><span>02</span> Esprit d'analyse</li>
+              <li><span>03</span> Curieux de nature</li>
+              <li><span>04</span> Adaptabilité</li>
+            </ul>
+
+            <div class="info-grid reveal" style="--delay:.28s">
+              <div class="info-card glass">
+                <span class="info-label">Formation</span>
+                <strong>L2 Informatique — IGL</strong>
+                <span>UIYA, Yamoussoukro</span>
+              </div>
+              <div class="info-card glass">
+                <span class="info-label">Base</span>
+                <strong>Yamoussoukro</strong>
+                <span>Côte d'Ivoire</span>
+              </div>
+              <div class="info-card glass">
+                <span class="info-label">Objectif</span>
+                <strong>Ingénieur logiciel</strong>
+                <span>Développement web &amp;  nouvelles technologies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PARCOURS -->
+        <div class="timeline-wrap" id="parcours">
+          <h3 class="sub-title reveal">Mon parcours</h3>
+          <ol class="timeline">
+            <li class="reveal">
+              <span class="timeline-dot"></span>
+              <span class="timeline-tag">Fondations</span>
+              <h4>Lycée Moderne BAD — Yamoussoukro</h4>
+              <p>Obtention du BEPC puis du Baccalauréat série D.</p>
+            </li>
+            <!-- <li class="reveal" style="--delay:.1s">
+              <span class="timeline-dot"></span>
+            </li> -->
+            <li class="reveal" style="--delay:.2s">
+              <span class="timeline-dot"></span>
+              <span class="timeline-tag">2026 — 2027</span>
+              <h4>Licence 2 Informatique, option Génie Logiciel</h4>
+              <p>Université Internationale de Yamoussoukro. Programmation, développement web, bases de données et administration réseaux et systèmes.</p>
+            </li>
+            <li class="reveal" style="--delay:.3s">
+              <span class="timeline-dot"></span>
+              <span class="timeline-tag">Demain</span>
+              <h4>Ingénieur logiciel</h4>
+              <p>Approfondir l'IA, concevoir des applications utiles et continuer à apprendre toute ma vie.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section class="section section-projects" id="projets">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow">02 — Projets</p>
+            <h2 class="section-title">Des idées <span class="gradient-text">devenues</span><br>réalité.</h2>
+          </div>
+          <p class="section-note">Cinq projets, cinq occasions d'apprendre quelque chose de nouveau.
+            Du premier fichier HTML aux applications connectées à une base de données.</p>
+        </div>
+
+        <div class="projects-grid" id="liste-projets">
+
+          <article class="project-card featured reveal">
+            <div class="project-inner tilt">
+              <span class="project-watermark" aria-hidden="true">01</span>
+              <div class="project-top">
+                <span class="project-number">01</span>
+                <span class="project-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+              <h3>BiblioTec</h3>
+              <p class="project-desc">
+                Un système de réservation de livres en ligne (BiblioTec) pensé pour la bibliothèque de l'UIYA :
+                consultation du catalogue, recherche par titre ou auteur et disponibilité en temps
+                réel. Huit tables, une vingtaine de procédures stockées, et zéro installation pour
+                l'utilisateur.
+              </p>
+              <ul class="tags">
+                <li>HTML</li><li>CSS</li><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>UI</li>
+              </ul>
+              <a class="project-link" href="../../BiblioTec/index.html" target="_blank" rel="noopener noreferrer">
+                Lancer BiblioTec
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="--delay:.08s">
+            <div class="project-inner tilt">
+              <div class="project-top">
+                <span class="project-number">02</span>
+                <span class="project-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+              <h3>MoneyManager</h3>
+              <p class="project-desc">
+                Un gestionnaire de finances personnelles qui répond à un vrai problème de société :
+                l'épargne budgétaire. Fiabilité, sécurité et simplicité, avec une version locale sous WampServer.
+              </p>
+              <ul class="tags">
+                <li>HTML</li><li>CSS</li><li>PHP</li><li>MySQL</li><li>UI</li>
+              </ul>
+              <a class="project-link" href="http://localhost/moneymanager/index.php" target="_blank" rel="noopener noreferrer">
+                Tester en local (WampServer)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="--delay:.16s">
+            <div class="project-inner tilt">
+              <div class="project-top">
+                <span class="project-number">03</span>
+                <span class="project-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+              <h3>Générateur automatique de CV</h3>
+              <p class="project-desc">
+                Présenté au colloque de l'UIYA devant docteurs et doctorants : une plateforme où
+                l'on saisit ses informations et qui génère un CV prêt à l'emploi. Parce que rédiger
+                un CV ne devrait pas être un casse-tête.
+              </p>
+              <ul class="tags">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <a class="project-link" href="../../Colloque/commencement.html" target="_blank" rel="noopener noreferrer">
+                Tester le générateur
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="--delay:.08s">
+            <div class="project-inner tilt">
+              <div class="project-top">
+                <span class="project-number">04</span>
+                <span class="project-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+              <h3>Mon site web statique</h3>
+              <p class="project-desc">
+                Une boutique de chaussures en ligne conçue en HTML5 et CSS3 pendant le cours de
+                développement web de l'ingénieur Koné Oumar. Mon premier vrai défi de mise en page,
+                et une bonne leçon d'humilité.
+              </p>
+              <ul class="tags">
+                <li>HTML5</li><li>CSS3</li><li>E-commerce</li>
+              </ul>
+              <a class="project-link" href="../../Boutique%20IGL1/Ventes.html" target="_blank" rel="noopener noreferrer">
+                Visiter le site
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="--delay:.16s">
+            <div class="project-inner tilt">
+              <div class="project-top">
+                <span class="project-number">05</span>
+                <span class="project-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+              <h3>Ma page web</h3>
+              <p class="project-desc">
+                Ma toute première page web, réalisée en HTML et CSS lors d'une formation avec l'aîné
+                Syndou de l'ESATIC. Un exercice pour présenter les différents domaines de
+                l'informatique de façon simple et esthétique.
+              </p>
+              <ul class="tags">
+                <li>HTML</li><li>CSS</li><li>Design</li>
+              </ul>
+              <a class="project-link" href="../../Ma%20page%20web/Mon%20site.html" target="_blank" rel="noopener noreferrer">
+                Ouvrir la page
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section class="section" id="competences">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">03 — Compétences</p>
+          <h2 class="section-title">Une base <span class="gradient-text">solide</span>,<br>en construction permanente.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skills-bars reveal">
+            <div class="skill" data-level="78">
+              <div class="skill-head"><span>Programmation — C, Python, Algo</span><em>78%</em></div>
+              <div class="skill-track"><span></span></div>
+            </div>
+            <div class="skill" data-level="85">
+              <div class="skill-head"><span>Développement web frontend — HTML, CSS, JS</span><em>85%</em></div>
+              <div class="skill-track"><span></span></div>
+            </div>
+            <div class="skill" data-level="68">
+              <div class="skill-head"><span>Développement web backend — PHP</span><em>68%</em></div>
+              <div class="skill-track"><span></span></div>
+            </div>
+            <div class="skill" data-level="72">
+              <div class="skill-head"><span>Bases de données — SQL</span><em>72%</em></div>
+              <div class="skill-track"><span></span></div>
+            </div>
+            <div class="skill" data-level="70">
+              <div class="skill-head"><span>Modélisation — Merise/UML</span><em>70%</em></div>
+              <div class="skill-track"><span></span></div>
+            </div>
+            <div class="skill" data-level="60">
+              <div class="skill-head"><span>Réseaux &amp; transmission de données</span><em>60%</em></div>
+              <div class="skill-track"><span></span></div>
+            </div>
+          </div>
+
+          <aside class="skills-side">
+            <div class="toolbox glass reveal" style="--delay:.1s">
+              <h3>Boîte à outils</h3>
+              <p class="toolbox-note">Les technologies que je pratique au quotidien ou que j'ai eu l'occasion de découvrir en projet.</p>
+              <ul class="chips">
+                <li>C</li><li>Python</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li>
+                <li>PHP</li><li>MySQL</li><li>Merise/UML</li>
+                <li>Algorithmique</li><li>Réseaux</li><li>Transmission de données</li>
+              </ul>
+            </div>
+
+            <div class="quote-card glass reveal" style="--delay:.2s">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p>Le code, c'est comme une langue : on ne la parle bien qu'en la pratiquant tous les jours.</p>
+              <span class="quote-author">— Ma devise</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+
+          <div class="contact-left">
+            <p class="eyebrow">04 — Contact</p>
+            <h2 class="section-title">Une idée ?<br><span class="gradient-text">Parlons-en.</span></h2>
+            <p class="contact-text">
+              Une collaboration, un stage, un projet étudiant ou simplement une question ?
+              Mon inbox est toujours ouverte. Je réponds généralement sous 24 heures.
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-method glass">
+                <a class="method-main" href="mailto:ferrezkacou@gmail.com">
+                  <span class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+                  </span>
+                  <span class="method-body">
+                    <span class="method-label">Email</span>
+                    <strong>ferrezkacou@gmail.com</strong>
+                  </span>
+                </a>
+                <button class="copy-btn" type="button" data-copy="ferrezkacou@gmail.com" aria-label="Copier l'adresse email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                </button>
+              </div>
+
+              <div class="contact-method glass">
+                <div class="method-main">
+                  <span class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+                  </span>
+                  <div class="method-body">
+                    <span class="method-label">Téléphone</span>
+                    <span class="method-values">
+                      <a href="tel:+2250161490743">01 61 49 07 43</a>
+                      <span class="method-sep" aria-hidden="true">·</span>
+                      <a href="tel:+2250703632058">07 03 63 20 58</a>
+                    </span>
+                  </div>
+                </div>
+                <button class="copy-btn" type="button" data-copy="01 61 49 07 43 · 07 03 63 20 58" aria-label="Copier les numéros de téléphone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="contact-side glass" aria-label="Disponibilité">
+            <span class="side-badge"><span class="pulse-dot" aria-hidden="true"></span> Disponible</span>
+            <p class="side-title">Ouvert aux<br>nouvelles collaborations</p>
+            <ul class="side-list">
+              <li><span class="side-key">Réponse</span><span class="side-val">sous 24 h</span></li>
+              <li><span class="side-key">Ouvert à</span><span class="side-val">stage &amp; projets</span></li>
+              <li><span class="side-key">Basé à</span><span class="side-val">Yamoussoukro, CI</span></li>
+              <li><span class="side-key">Format</span><span class="side-val">sur place &amp; distant</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#accueil" class="logo footer-logo"><span class="logo-mark">JF</span><span class="logo-dot">.</span></a>
+      <p>© <span id="year">2026</span> KACOU Jean Ferez (iam_ferez_dev) — conçu &amp; codé avec passion à Yamoussoukro.</p>
+      <a href="#accueil" class="back-top" aria-label="Retour en haut">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Notifications -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
